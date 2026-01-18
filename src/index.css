@@ -1,0 +1,107 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-[#0a0a0a] text-white font-sans antialiased selection:bg-[#77ff33] selection:text-black;
+    margin: 0;
+    min-height: 100vh;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display font-bold uppercase tracking-tight;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-[#16240f]/80 backdrop-blur-md border border-[#2e4b20] rounded-xl shadow-2xl;
+  }
+
+  /* Updated gradients to match Neon Green theme */
+  .gradient-primary {
+    @apply bg-gradient-to-r from-[#77ff33] to-[#4eed00];
+  }
+
+  .gradient-secondary {
+    @apply bg-gradient-to-r from-purple-600 via-violet-600 to-indigo-600;
+  }
+
+  .gradient-text {
+    @apply text-[#77ff33];
+    /* Simplified to solid neon color for high contrast or distinct gradient */
+    /* Alternatively for gradient: @apply bg-gradient-to-r from-[#77ff33] to-[#9eff66] bg-clip-text text-transparent; */
+  }
+
+  .btn-primary {
+    @apply h-12 px-6 rounded-lg font-bold uppercase tracking-wider text-black bg-[#77ff33] transition-all active:scale-[0.98] flex items-center justify-center;
+  }
+
+  .btn-primary:hover {
+    box-shadow: 0 0 20px rgba(119, 255, 51, 0.4);
+  }
+
+  .btn-secondary {
+    @apply h-12 px-6 rounded-lg font-bold uppercase tracking-wider text-[#77ff33] border border-[#77ff33]/30 bg-transparent hover:bg-[#77ff33]/10 transition-all active:scale-[0.98] flex items-center justify-center;
+  }
+
+  .btn-outline {
+    @apply h-12 px-6 rounded-lg font-bold uppercase tracking-wider text-white/70 border border-white/10 hover:border-white/30 hover:bg-white/5 transition-all active:scale-[0.98] flex items-center justify-center;
+  }
+
+  .input-field {
+    @apply w-full h-14 px-4 rounded-lg bg-[#1a1a1a] border border-white/10 text-white placeholder-white/20 focus:outline-none focus:border-[#77ff33] focus:ring-1 focus:ring-[#77ff33]/30 transition-all;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:border-[#77ff33]/50;
+  }
+}
+
+@layer utilities {
+  .text-shadow {
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  }
+
+  .animate-gradient {
+    background-size: 200% 200%;
+    animation: gradient 3s ease infinite;
+  }
+
+  @keyframes gradient {
+
+    0%,
+    100% {
+      background-position: 0% 50%;
+    }
+
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-slate-900;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gradient-to-b from-orange-500 to-red-500 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply from-orange-600 to-red-600;
+}
